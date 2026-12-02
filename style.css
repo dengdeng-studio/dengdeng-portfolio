@@ -29,7 +29,7 @@ h3 { font-size:1.55rem; }
 .button:hover { background:#244532; }
 .block { padding-block:clamp(3.5rem,8vw,6.5rem); }
 .about { background:#e3efdf; }
-.stats { display:grid; grid-template-columns:repeat(5,1fr); gap:1rem; margin:2rem 0 0; }
+.stats { display:grid; grid-template-columns:repeat(4,1fr); gap:1rem; margin:2rem 0 0; }
 .stats div { border-top:1px solid #a8c2a7; padding-top:.75rem; }
 dt { font:clamp(2rem,5vw,3.7rem) Georgia,serif; color:var(--olive); }
 dt span,dd { font: .85rem system-ui,sans-serif; margin:.4rem 0 0; }
@@ -60,11 +60,9 @@ footer { font-size:.85rem; }
 @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
 
 
-.portrait { margin:0; border-radius:48% 48% 1.25rem 1.25rem; overflow:hidden; max-width:26rem; padding:.65rem; background:#fafff8; border:1px solid var(--line); }
-.portrait img,.photo-pair img,.wechat img { display:block; width:100%; height:auto; }
-.portrait img { border-radius:48% 48% .85rem .85rem; aspect-ratio:4/5; object-fit:cover; object-position:center 42%; }
-.photo-pair { grid-column:1/-1; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; max-width:38rem; }
-.photo-pair img { aspect-ratio:3/4; object-fit:cover; object-position:center 36%; }
+.portrait { margin:0; border-radius:1.25rem; overflow:hidden; max-width:26rem; padding:.65rem; background:#fafff8; border:1px solid var(--line); }
+.portrait img,.wechat img { display:block; width:100%; height:auto; }
+.portrait img { border-radius:.85rem; aspect-ratio:4/5; object-fit:cover; object-position:center 35%; }
 .wechat { margin:1.5rem 0 0; width:min(17rem,100%); text-align:center; }
 .wechat figcaption { margin-top:.5rem; font-size:.85rem; }
 
@@ -75,3 +73,49 @@ footer { font-size:.85rem; }
 .cards summary { cursor:pointer; color:var(--olive); font-weight:650; margin-bottom:.5rem; }
 .cards details + a { display:inline-block; margin-top:.55rem; }
 @media (max-width:650px) { .strengths { grid-template-columns:1fr; } }
+
+
+.shoot-gallery { grid-column:1/-1; margin-top:1.25rem; }
+.shoot-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:1rem; margin-top:1rem; }
+.shoot-grid figure { margin:0; }
+.shoot-grid img { display:block; width:100%; aspect-ratio:3/4; object-fit:cover; border-radius:.85rem; }
+.shoot-grid figcaption { margin-top:.45rem; font-size:.85rem; color:var(--muted); }
+@media (max-width:700px) { .shoot-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+
+.account-label { margin:.9rem 0 .35rem; font-size:.82rem; color:var(--muted); }
+.case-accounts { display:flex; flex-wrap:wrap; gap:.4rem; margin:0; padding:0; list-style:none; }
+.case-accounts li { padding:.2rem .65rem; border:0; border-radius:1rem; background:#e3efdf; color:var(--ink); font-size:.85rem; overflow-wrap:anywhere; }
+
+
+.editing-feedback { margin-top:2.5rem; }
+.feedback-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1rem; margin-top:1rem; }
+.feedback-grid figure { margin:0; padding:1.15rem; border:1px solid var(--line); border-radius:1rem; background:var(--paper); }
+.feedback-grid img { display:block; width:100%; height:auto; border-radius:.5rem; margin-bottom:.7rem; }
+.feedback-grid figcaption { font-size:.85rem; color:var(--muted); }
+@media (max-width:650px) { .feedback-grid { grid-template-columns:1fr; } }
+
+
+#work,#editing,#method > .wrap,#notes {
+  padding-inline:clamp(1rem,4vw,3rem);
+  margin-block:clamp(1.25rem,3vw,2.5rem);
+  border-radius:clamp(1rem,3vw,2rem);
+  --section-background:#faf4e4; --section-accent:#775914; --line:#e7dab6;
+  background:var(--section-background);
+}
+
+
+#method { background:transparent; }
+
+
+
+:is(#work,#editing,#method > .wrap,#notes) :is(.eyebrow,h2) { color:var(--section-accent); }
+:is(#work,#editing,#method > .wrap,#notes) .eyebrow {
+  border-inline-start:3px solid var(--section-accent);
+  padding-inline-start:.6rem;
+}
+#work article,#editing article,#editing .feedback-grid figure { background:#fffdf9; }
+#work .case-accounts li { background:#f5ead0; }
+#work summary { color:var(--section-accent); }
+#editing .button { background:var(--section-accent); }
+#editing .button:hover { background:#61470f; }
+#method li { border-color:var(--line); }
